@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Admin Panel — Bhopal Fitness Centre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0c;
+            --bg2: #111115;
+            --surface: #16161c;
+            --primary: #ff5e1a;
+            --text: #f0f0f5;
+            --muted: #8a8a9a;
+            --border: rgba(255, 94, 26, 0.15);
+            --green: #22c55e;
+            --radius: 12px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* LOGIN */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 94, 26, 0.1) 0%, transparent 70%);
+        }
+
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h1 {
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+
+        .login-card h1 span {
+            color: var(--primary);
+        }
+
+        .login-card p {
+            color: var(--muted);
+            margin-bottom: 32px;
+            font-size: 0.9rem;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .login-input:focus {
+            border-color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff5e1a, #cc4400);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 94, 26, 0.4);
+        }
+
+        .login-error {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            display: none;
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            display: none;
+        }
+
+        .topbar {
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .topbar-logo span {
+            color: var(--primary);
+        }
+
+        .logout-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .main {
+            padding: 40px 32px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-sub {
+            color: var(--muted);
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(255, 94, 26, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .stat-card .num {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-card .label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 6px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .tab {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* SEARCH */
+        .search-bar {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: var(--primary);
+        }
+
+        /* TABLE */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--surface);
+        }
+
+        thead th {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        tbody tr {
+            border-top: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 94, 26, 0.04);
+        }
+
+        tbody td {
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .badge-paid {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-pending {
+            background: rgba(234, 179, 8, 0.15);
+            color: #eab308;
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .badge-basic {
+            background: rgba(148, 163, 184, 0.1);
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .badge-pro {
+            background: rgba(255, 94, 26, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(255, 94, 26, 0.25);
+        }
+
+        .badge-elite {
+            background: rgba(245, 197, 24, 0.1);
+            color: #f5c518;
+            border: 1px solid rgba(245, 197, 24, 0.25);
+        }
+
+        .badge-new {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .refresh-btn {
+            float: right;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            margin-bottom: 24px;
+        }
+
+        .refresh-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== LOGIN SCREEN ===== -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-card">
+            <h1>BHOPAL <span>FITNESS</span></h1>
+            <p>Admin Panel — Secure Access</p>
+            <input type="password" class="login-input" id="admin-password" placeholder="Enter Admin Password"
+                onkeydown="if(event.key==='Enter') login()" />
+            <button class="login-btn" onclick="login()">🔐 Login</button>
+            <p class="login-error" id="login-error">❌ Incorrect password. Try again.</p>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="dashboard" id="dashboard">
+
+        <div class="topbar">
+            <div class="topbar-logo">BHOPAL <span>FITNESS</span> — Admin</div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="main">
+            <h1 class="page-title">👑 Admin Dashboard</h1>
+            <p class="page-sub" id="last-updated">Loading data...</p>
+
+            <!-- Stats -->
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <div class="num" id="st-total">—</div>
+                    <div class="label">Total Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num" id="st-paid">—</div>
+                    <div class="label">Paid Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num" id="st-basic">—</div>
+                    <div class="label">Basic Plan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num" id="st-pro">—</div>
+                    <div class="label">Pro Plan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num" id="st-elite">—</div>
+                    <div class="label">Elite Plan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num" id="st-contacts">—</div>
+                    <div class="label">Enquiries</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('members', this)">🏋️ Members</button>
+                <button class="tab" onclick="switchTab('contacts', this)">📬 Enquiries</button>
+            </div>
+
+            <button class="refresh-btn" onclick="loadData()">🔄 Refresh</button>
+
+            <!-- Members Tab -->
+            <div class="tab-content active" id="tab-members">
+                <input class="search-bar" type="text" placeholder="🔍 Search members by name, email or plan..."
+                    oninput="filterTable('members-tbody', this.value)" />
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Plan</th>
+                                <th>Price</th>
+                                <th>Payment</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-tbody">
+                            <tr>
+                                <td colspan="8" class="empty-state">
+                                    <div class="icon">⏳</div>Loading...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Contacts Tab -->
+            <div class="tab-content" id="tab-contacts">
+                <input class="search-bar" type="text" placeholder="🔍 Search enquiries by name or email..."
+                    oninput="filterTable('contacts-tbody', this.value)" />
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Plan Interest</th>
+                                <th>Message</th>
+                                <th>Received</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contacts-tbody">
+                            <tr>
+                                <td colspan="8" class="empty-state">
+                                    <div class="icon">⏳</div>Loading...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adminPassword = '';
+
+        function login() {
+            const pwd = document.getElementById('admin-password').value;
+            if (!pwd) return;
+            adminPassword = pwd;
+            loadData();
+        }
+
+        function logout() {
+            adminPassword = '';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('admin-password').value = '';
+            document.getElementById('login-error').style.display = 'none';
+        }
+
+        async function loadData() {
+            try {
+                const res = await fetch(`/api/admin/members?password=${encodeURIComponent(adminPassword)}`);
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    document.getElementById('login-error').style.display = 'block';
+                    return;
+                }
+
+                document.getElementById('login-error').style.display = 'none';
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+
+                // Stats
+                const s = data.stats;
+                document.getElementById('st-total').textContent = s.total_members;
+                document.getElementById('st-paid').textContent = s.paid_members;
+                document.getElementById('st-basic').textContent = s.basic_count;
+                document.getElementById('st-pro').textContent = s.pro_count;
+                document.getElementById('st-elite').textContent = s.elite_count;
+                document.getElementById('st-contacts').textContent = s.total_contacts;
+
+                document.getElementById('last-updated').textContent =
+                    `Last updated: ${new Date().toLocaleString('en-IN')}`;
+
+                // Members table
+                const mTbody = document.getElementById('members-tbody');
+                if (data.members.length === 0) {
+                    mTbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">🏋️</div>No members yet.</div></td></tr>`;
+                } else {
+                    mTbody.innerHTML = data.members.map((m, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${m.name}</strong></td>
+            <td>${m.email}</td>
+            <td>${m.phone}</td>
+            <td><span class="badge badge-${m.plan.toLowerCase()}">${m.plan}</span></td>
+            <td>${m.price}</td>
+            <td><span class="badge badge-${m.payment_status}">${m.payment_status}</span></td>
+            <td>${formatDate(m.joined_date)}</td>
+          </tr>
+        `).join('');
+                }
+
+                // Contacts table
+                const cTbody = document.getElementById('contacts-tbody');
+                if (data.contacts.length === 0) {
+                    cTbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">📬</div>No enquiries yet.</div></td></tr>`;
+                } else {
+                    cTbody.innerHTML = data.contacts.map((c, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.email}</td>
+            <td>${c.phone || '—'}</td>
+            <td>${c.plan || '—'}</td>
+            <td>${c.message ? c.message.substring(0, 60) + (c.message.length > 60 ? '...' : '') : '—'}</td>
+            <td>${formatDate(c.received_at)}</td>
+            <td><span class="badge badge-${c.status}">${c.status}</span></td>
+          </tr>
+        `).join('');
+                }
+
+            } catch (err) {
+                document.getElementById('login-error').style.display = 'block';
+                document.getElementById('login-error').textContent = '❌ Cannot connect to server.';
+            }
+        }
+
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+        }
+
+        function filterTable(tbodyId, query) {
+            const rows = document.querySelectorAll(`#${tbodyId} tr`);
+            const q = query.toLowerCase();
+            rows.forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '—';
+            return new Date(dateStr).toLocaleString('en-IN', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+        }
+    </script>
+</body>
+
+</html>
